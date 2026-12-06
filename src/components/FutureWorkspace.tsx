@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { openLifeSpaceDB } from "../lib/database";
 import {
   ArrowLeft, FileImage, FileText, Folder, FolderPlus,
-  Plus, Save, Upload, Video, X,
+  Plus, Save, Trash2, Upload, Video, X,
 } from "lucide-react";
 
 type FolderRecord = { id: string; name: string; createdAt: number };
@@ -17,36 +18,11 @@ type FileRecord = {
   updatedAt: number;
 };
 
-const DB_NAME = "life-in-space";
 const FOLDERS = "future-folders";
 const FILES = "future-files";
 
 function openDB(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, 3);
-    request.onupgradeneeded = () => {
-      const db = request.result;
-      if (!db.objectStoreNames.contains("journal-entries")) {
-        db.createObjectStore("journal-entries", { keyPath: "id" });
-      }
-      if (!db.objectStoreNames.contains(FOLDERS)) {
-        db.createObjectStore(FOLDERS, { keyPath: "id" });
-      }
-      if (!db.objectStoreNames.contains(FILES)) {
-        const store = db.createObjectStore(FILES, { keyPath: "id" });
-        store.createIndex("folderId", "folderId", { unique: false });
-      }
-      if (!db.objectStoreNames.contains("void-folders")) {
-        db.createObjectStore("void-folders", { keyPath: "id" });
-      }
-      if (!db.objectStoreNames.contains("void-files")) {
-        const store = db.createObjectStore("void-files", { keyPath: "id" });
-        store.createIndex("folderId", "folderId", { unique: false });
-      }
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
+  return openLifeSpaceDB();
 }
 
 async function getAll<T>(storeName: string): Promise<T[]> {

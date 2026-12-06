@@ -1,8 +1,8 @@
 import { supabase } from './supabase';
+import { openLifeSpaceDB } from './database';
 
 type World = 'past' | 'future' | 'void';
 type RecordType = 'journal-entry' | 'folder' | 'file';
-const DB_NAME = 'life-in-space';
 const STORE_MAP: { world: World; store: string; type: RecordType }[] = [
   { world: 'past', store: 'journal-entries', type: 'journal-entry' },
   { world: 'future', store: 'future-folders', type: 'folder' },
@@ -12,11 +12,7 @@ const STORE_MAP: { world: World; store: string; type: RecordType }[] = [
 ];
 
 function openDB(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, 3);
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
+  return openLifeSpaceDB();
 }
 function getAll(db: IDBDatabase, store: string): Promise<any[]> {
   return new Promise((resolve, reject) => {

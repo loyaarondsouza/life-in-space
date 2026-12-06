@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { openLifeSpaceDB } from "../lib/database";
 import { ArrowLeft, ArrowRight, CalendarDays, Check, ImagePlus, Pencil, Trash2, X } from "lucide-react";
 
 type MediaItem = {
@@ -20,31 +21,7 @@ const DB_NAME = "life-in-space";
 const STORE_NAME = "journal-entries";
 
 function openJournalDB(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, 3);
-    request.onupgradeneeded = () => {
-      const db = request.result;
-      if (!db.objectStoreNames.contains(STORE_NAME)) {
-        db.createObjectStore(STORE_NAME, { keyPath: "id" });
-      }
-      if (!db.objectStoreNames.contains("future-folders")) {
-        db.createObjectStore("future-folders", { keyPath: "id" });
-      }
-      if (!db.objectStoreNames.contains("future-files")) {
-        const store = db.createObjectStore("future-files", { keyPath: "id" });
-        store.createIndex("folderId", "folderId", { unique: false });
-      }
-      if (!db.objectStoreNames.contains("void-folders")) {
-        db.createObjectStore("void-folders", { keyPath: "id" });
-      }
-      if (!db.objectStoreNames.contains("void-files")) {
-        const store = db.createObjectStore("void-files", { keyPath: "id" });
-        store.createIndex("folderId", "folderId", { unique: false });
-      }
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
+  return openLifeSpaceDB();
 }
 
 async function getEntries(): Promise<JournalEntry[]> {
@@ -107,7 +84,7 @@ export default function PastJournal() {
   useEffect(() => {
     getEntries()
       .then(setEntries)
-      .catch(() => setError("Your browser could not open journal storage. Please try a recent version of Chrome, Edge, Firefox or Safari."))
+      .catch((error) => setError(`Could not open local journal storage. Check browser privacy settings, close other LIFE IN SPACE tabs, and reload. Details: ${error instanceof Error ? error.message : String(error)}`))
       .finally(() => setLoading(false));
   }, []);
 
