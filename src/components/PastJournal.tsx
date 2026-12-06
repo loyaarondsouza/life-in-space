@@ -17,7 +17,6 @@ type JournalEntry = {
   updatedAt?: number;
 };
 
-const DB_NAME = "life-in-space";
 const STORE_NAME = "journal-entries";
 
 function openJournalDB(): Promise<IDBDatabase> {
