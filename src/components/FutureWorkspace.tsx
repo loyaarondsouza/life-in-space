@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft, FileImage, FileText, Folder, FolderPlus,
-  Plus, Save, Trash2, Upload, Video, X,
+  Plus, Save, Upload, Video, X,
 } from "lucide-react";
 
 type FolderRecord = { id: string; name: string; createdAt: number };
