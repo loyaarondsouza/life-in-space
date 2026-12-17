@@ -7,12 +7,13 @@ import Universe from "./components/Universe";
 import WorldPage from "./pages/WorldPage";
 import { syncExistingData, syncLiveData } from "./lib/cloudSync";
 
-export type WorldId = "past" | "future" | "void";
+export type WorldId = "past" | "future" | "void" | "kitchen";
 
 const worlds: { id: WorldId; name: string; subtitle: string }[] = [
   { id: "past", name: "THE PAST", subtitle: "Remember where you've been" },
   { id: "future", name: "THE FUTURE", subtitle: "Shape where you're going" },
   { id: "void", name: "THE VOID", subtitle: "Explore what lives within" },
+  { id: "kitchen", name: "THE KITCHEN", subtitle: "A place for everything you cook" },
 ];
 
 export default function App() {
@@ -98,7 +99,7 @@ export default function App() {
             <Universe onSelect={setActiveWorld} />
             <footer className="home-footer">
               <span>SELECT A WORLD TO ENTER</span>
-              <span>01 — 03</span>
+              <span>01 — 04</span>
             </footer>
           </motion.div>
         )}

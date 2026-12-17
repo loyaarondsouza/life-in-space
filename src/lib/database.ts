@@ -5,6 +5,9 @@ const REQUIRED_STORES = [
   "future-files",
   "void-folders",
   "void-files",
+  "kitchen-inventory",
+  "kitchen-recipes",
+  "kitchen-grocery",
 ] as const;
 
 function ensureStores(db: IDBDatabase) {
@@ -21,6 +24,9 @@ function ensureStores(db: IDBDatabase) {
   if (!db.objectStoreNames.contains("void-folders")) {
     db.createObjectStore("void-folders", { keyPath: "id" });
   }
+  if (!db.objectStoreNames.contains("kitchen-inventory")) db.createObjectStore("kitchen-inventory", { keyPath: "id" });
+  if (!db.objectStoreNames.contains("kitchen-recipes")) db.createObjectStore("kitchen-recipes", { keyPath: "id" });
+  if (!db.objectStoreNames.contains("kitchen-grocery")) db.createObjectStore("kitchen-grocery", { keyPath: "id" });
   if (!db.objectStoreNames.contains("void-files")) {
     const store = db.createObjectStore("void-files", { keyPath: "id" });
     store.createIndex("folderId", "folderId", { unique: false });

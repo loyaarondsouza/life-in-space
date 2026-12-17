@@ -16,6 +16,7 @@ const planets: PlanetConfig[] = [
   { id: "past", name: "THE PAST", className: "space-planet-past", initial: { x: 23, y: 48 } },
   { id: "future", name: "THE FUTURE", className: "space-planet-future", initial: { x: 50, y: 57 } },
   { id: "void", name: "THE VOID", className: "space-planet-void", initial: { x: 77, y: 43 } },
+  { id: "kitchen", name: "THE KITCHEN", className: "space-planet-kitchen", initial: { x: 50, y: 25 } },
 ];
 
 type DragState = {

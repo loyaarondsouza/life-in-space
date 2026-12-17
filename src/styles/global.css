@@ -555,3 +555,70 @@ body { overflow: hidden; }
 .account-actions .sign-out-button { position: static; }
 .account-actions .sign-out-button:disabled { opacity: .55; cursor: wait; }
 .sync-message { position: absolute; top: 58px; right: 28px; z-index: 20; max-width: min(420px, 80vw); color: rgba(255,255,255,.7); font-size: 10px; letter-spacing: .12em; text-align: right; }
+
+
+/* THE KITCHEN */
+.space-planet-kitchen .space-planet-sphere { background: radial-gradient(circle at 32% 28%, #f3d8a4, #a96c42 42%, #54372e 72%, #171316); box-shadow: inset -18px -15px 30px rgba(0,0,0,.65), 0 0 42px rgba(203,142,87,.2); }
+.world-kitchen { background: radial-gradient(ellipse at 80% 10%, rgba(190,125,70,.13), transparent 36%), #050608; }
+.kitchen { margin: 28px auto 80px; max-width: 1120px; color: #eef0f3; }
+.kitchen-stats { display:flex; flex-wrap:wrap; gap:22px; padding: 14px 0; border-bottom:1px solid var(--line); color:#8c95a2; font:8px 'DM Mono',monospace; letter-spacing:.13em; }
+.kitchen-warning { color:#e8bd83; }
+.kitchen-tabs { display:flex; gap:8px; margin:20px 0; flex-wrap:wrap; }
+.kitchen-tabs button,.kitchen-form button,.kitchen-secondary { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid var(--line); background:transparent; color:#dfe4eb; padding:11px 14px; font:8px 'DM Mono',monospace; letter-spacing:.1em; cursor:pointer; }
+.kitchen-tabs button.active,.kitchen-tabs button:hover,.kitchen-form button:hover,.kitchen-secondary:hover { background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.4); }
+.kitchen-panel { border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.018); padding:22px; }
+.kitchen-panel h2 { margin:0 0 8px; font-size:22px; font-weight:400; letter-spacing:-.04em; }
+.kitchen-muted,.kitchen-hint { color:#89929f; font-size:11px; }
+.kitchen-form { display:grid; grid-template-columns:minmax(140px,2fr) minmax(80px,.7fr) minmax(85px,.7fr) minmax(80px,.7fr) auto; gap:9px; margin:20px 0 8px; }
+.kitchen-form input,.kitchen-form select,.kitchen-form textarea,.kitchen-search input { min-width:0; width:100%; border:1px solid var(--line); background:#090c11; color:#edf0f4; padding:11px; outline:none; font:11px 'Manrope',sans-serif; }
+.kitchen-form input:focus,.kitchen-form select:focus,.kitchen-form textarea:focus,.kitchen-search input:focus { border-color:rgba(255,255,255,.5); }
+.kitchen-form button { white-space:nowrap; }
+.kitchen-list { margin-top:18px; }
+.kitchen-row { display:flex; align-items:center; gap:15px; min-height:57px; padding:10px 4px; border-bottom:1px solid rgba(255,255,255,.09); }
+.kitchen-row > div,.kitchen-row label { display:flex; align-items:center; gap:12px; flex:1; min-width:0; }
+.kitchen-row label { cursor:pointer; }
+.kitchen-row strong { display:block; font-size:12px; font-weight:500; }
+.kitchen-row small { display:block; margin-top:4px; color:#8c95a2; font-size:10px; }
+.kitchen-row button { display:grid; place-items:center; width:32px; height:32px; border:0; background:transparent; color:#89929f; cursor:pointer; }
+.kitchen-row button:hover { color:#e6a3a3; }
+.stock-ok,.stock-low,.stock-out { font:8px 'DM Mono',monospace; letter-spacing:.1em; }
+.stock-ok { color:#9fc7aa; }.stock-low { color:#e7bd80; }.stock-out { color:#e49a9a; }
+.kitchen-secondary { margin-top:18px; }
+.kitchen-empty { padding:55px 10px; text-align:center; color:#7e8794; font:9px 'DM Mono',monospace; letter-spacing:.15em; }
+.kitchen-recipe-form { grid-template-columns:2fr 1fr; }
+.kitchen-recipe-form textarea { min-height:85px; resize:vertical; }
+.kitchen-recipe-form textarea:nth-of-type(1) { grid-column:1/-1; }
+.kitchen-recipe-form textarea:nth-of-type(2),.kitchen-recipe-form textarea:nth-of-type(3) { grid-column:span 1; }
+.kitchen-recipe-form button { justify-self:start; }
+.kitchen-search { display:flex; align-items:center; gap:10px; margin:26px 0 16px; color:#9aa3af; }
+.kitchen-search input { flex:1; }
+.kitchen-search label { display:flex; align-items:center; gap:7px; white-space:nowrap; color:#9aa3af; font-size:10px; }
+.kitchen-recipe-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:10px; }
+.kitchen-recipe-card { display:flex; flex-direction:column; align-items:flex-start; gap:11px; min-height:112px; padding:16px; text-align:left; border:1px solid var(--line); background:rgba(255,255,255,.025); cursor:pointer; }
+.kitchen-recipe-card:hover { background:rgba(255,255,255,.07); }
+.kitchen-recipe-card small,.kitchen-modal > small { color:#c49a70; font:8px 'DM Mono',monospace; letter-spacing:.12em; }
+.kitchen-recipe-card strong { font-size:14px; font-weight:500; }
+.kitchen-recipe-card span { color:#929ba7; font:7px 'DM Mono',monospace; letter-spacing:.08em; }
+.kitchen-message { color:#b8d9c0; font-size:11px; }
+.kitchen-row.is-checked { opacity:.48; }
+.kitchen-row.is-checked strong { text-decoration:line-through; }
+.kitchen-modal-backdrop { position:fixed; z-index:20; inset:0; display:grid; place-items:center; padding:20px; background:rgba(0,0,0,.78); }
+.kitchen-modal { position:relative; width:min(620px,100%); max-height:85vh; overflow:auto; padding:28px; border:1px solid rgba(255,255,255,.2); background:#090c11; box-shadow:0 20px 80px rgba(0,0,0,.6); }
+.kitchen-modal h2 { margin:10px 0 24px; font-size:27px; font-weight:400; }
+.kitchen-modal h3 { margin:22px 0 10px; color:#9ba5b2; font:9px 'DM Mono',monospace; letter-spacing:.13em; }
+.kitchen-modal p,.kitchen-modal li { color:#d2d7df; font-size:12px; line-height:1.8; white-space:pre-wrap; }
+.kitchen-modal ul { padding-left:20px; }
+.kitchen-modal .missing-ingredient { color:#e5a0a0; }
+.kitchen-modal-close { float:right; border:0; background:transparent; color:#aeb6c1; cursor:pointer; font:8px 'DM Mono',monospace; }
+@media(max-width:700px) {
+ .kitchen { margin-top:20px; }
+ .kitchen-panel { padding:15px; }
+ .kitchen-form { grid-template-columns:1fr 1fr; }
+ .kitchen-form input:first-child { grid-column:1/-1; }
+ .kitchen-form button { grid-column:1/-1; }
+ .kitchen-recipe-form { grid-template-columns:1fr; }
+ .kitchen-recipe-form textarea:nth-of-type(1),.kitchen-recipe-form textarea:nth-of-type(2),.kitchen-recipe-form textarea:nth-of-type(3) { grid-column:1; }
+ .kitchen-search { flex-wrap:wrap; }
+ .kitchen-search input { min-width:70%; }
+ .kitchen-search label { width:100%; }
+}

@@ -1,14 +1,17 @@
 import { supabase } from './supabase';
 import { openLifeSpaceDB } from './database';
 
-type World = 'past' | 'future' | 'void';
-type RecordType = 'journal-entry' | 'folder' | 'file';
+type World = 'past' | 'future' | 'void' | 'kitchen';
+type RecordType = 'journal-entry' | 'folder' | 'file' | 'inventory-item' | 'recipe' | 'grocery-item';
 const STORE_MAP: { world: World; store: string; type: RecordType }[] = [
   { world: 'past', store: 'journal-entries', type: 'journal-entry' },
   { world: 'future', store: 'future-folders', type: 'folder' },
   { world: 'future', store: 'future-files', type: 'file' },
   { world: 'void', store: 'void-folders', type: 'folder' },
   { world: 'void', store: 'void-files', type: 'file' },
+  { world: 'kitchen', store: 'kitchen-inventory', type: 'inventory-item' },
+  { world: 'kitchen', store: 'kitchen-recipes', type: 'recipe' },
+  { world: 'kitchen', store: 'kitchen-grocery', type: 'grocery-item' },
 ];
 
 function openDB(): Promise<IDBDatabase> {
